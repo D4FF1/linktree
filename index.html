@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio Links</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: background 0.5s ease;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 480px;
+            text-align: center;
+        }
+        
+        .profile-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeIn 1s ease;
+        }
+        
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            margin: 0 auto 20px;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .profile-img:hover {
+            transform: scale(1.05);
+        }
+        
+        .name {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #ff7eb3, #ff758c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .bio {
+            font-size: 16px;
+            color: #e0e0e0;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .link-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 18px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .link-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .link-item:hover::before {
+            left: 100%;
+        }
+        
+        .link-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .link-icon {
+            font-size: 20px;
+            margin-right: 15px;
+            width: 24px;
+            text-align: center;
+        }
+        
+        .link-text {
+            flex: 1;
+            text-align: left;
+            font-weight: 500;
+        }
+        
+        .link-description {
+            font-size: 12px;
+            opacity: 0.7;
+            margin-top: 3px;
+        }
+        
+        .link-arrow {
+            font-size: 14px;
+            opacity: 0.7;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+        
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(30deg);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .link-item:nth-child(1) { animation-delay: 0.1s; }
+        .link-item:nth-child(2) { animation-delay: 0.2s; }
+        .link-item:nth-child(3) { animation-delay: 0.3s; }
+        .link-item:nth-child(4) { animation-delay: 0.4s; }
+        .link-item:nth-child(5) { animation-delay: 0.5s; }
+        .link-item:nth-child(6) { animation-delay: 0.6s; }
+        .link-item:nth-child(7) { animation-delay: 0.7s; }
+        .link-item:nth-child(8) { animation-delay: 0.8s; }
+        
+        /* Light Theme */
+        body.light-theme {
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+            color: #333;
+        }
+        
+        body.light-theme .profile-card,
+        body.light-theme .link-item {
+            background: rgba(255, 255, 255, 0.7);
+            color: #333;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        body.light-theme .bio {
+            color: #666;
+        }
+        
+        body.light-theme .social-icon {
+            background: rgba(0, 0, 0, 0.05);
+            color: #333;
+        }
+        
+        body.light-theme .footer {
+            color: rgba(0, 0, 0, 0.5);
+        }
+        
+        body.light-theme .theme-toggle {
+            background: rgba(0, 0, 0, 0.05);
+            color: #333;
+        }
+        
+        /* Website Preview Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow: hidden;
+            position: relative;
+            color: #333;
+        }
+        
+        .modal-header {
+            padding: 15px 20px;
+            background: #f5f5f5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .modal-title {
+            font-weight: 600;
+            font-size: 18px;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .modal-body {
+            padding: 0;
+            height: 70vh;
+        }
+        
+        .modal-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* Responsive */
+        @media (max-width: 500px) {
+            .profile-card {
+                padding: 20px;
+            }
+            
+            .name {
+                font-size: 24px;
+            }
+            
+            .link-item {
+                padding: 15px 20px;
+            }
+            
+            .modal-content {
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon"></i>
+    </button>
+    
+    <div class="container">
+        <div class="profile-card">
+            <img src="2.jpg" alt="Profile Picture" class="profile-img">
+            <h1 class="name">Daffi Nafeeza</h1>
+            <p class="bio">Full Stack Developer | UI/UX Designer | Content Creator</p>
+            <div class="social-icons">
+                <a href="https://www.instagram.com/daffinafeeza/" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.linkedin.com/in/daffi-nafeeza-036601376/" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://github.com/D4FF1" class="social-icon"><i class="fab fa-github"></i></a>
+                <a href="https://www.youtube.com/@daffinafeeza5165" class="social-icon"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        
+        <div class="links-container">
+            <a href="https://d4ff1.github.io/Portofolio-Ku/" target="_blank" class="link-item">
+                <i class="fas fa-laptop-code link-icon"></i>
+                <div class="link-content">
+                    <div class="link-text">Portfolio Website</div>
+                </div>
+                <i class="fas fa-chevron-right link-arrow"></i>
+            </a>
+            
+            <a href="https://desaincodingid.netlify.app/" target="_blank" class="link-item">
+                <i class="fas fa-shopping-cart link-icon"></i>
+                <div class="link-content">
+                    <div class="link-text">E-Commerce Store</div>
+                </div>
+                <i class="fas fa-chevron-right link-arrow"></i>
+            </a>
+            
+            <a href="https://daffinafeeza.blogspot.com/" target="_blank" class="link-item">
+                <i class="fas fa-blog link-icon"></i>
+                <div class="link-content">
+                    <div class="link-text">Personal Blog</div>
+                </div>
+                <i class="fas fa-chevron-right link-arrow"></i>
+            </a>
+            
+            <a href="https://d4ff1.github.io/calculator/" target="_blank" class="link-item">
+                <i class="fas fa-calculator link-icon"></i>
+                <div class="link-content">
+                    <div class="link-text">Calculator App</div>
+                </div>
+                <i class="fas fa-chevron-right link-arrow"></i>
+            </a>
+            
+            <a href="https://lynk.id/daffinafeeza" target="_blank" class="link-item">
+                <i class="fas fa-pager link-icon"></i>
+                <div class="link-content">
+                    <div class="link-text">My Lynk</div>
+                </div>
+                <i class="fas fa-chevron-right link-arrow"></i>
+            </a>
+            
+            <a href="https://example-social-dashboard.render.com" target="_blank" class="link-item">
+                <i class="fas fa-chart-bar link-icon"></i>
+                <div class="link-content">
+                    <div class="link-text">Analytics Dashboard</div>
+                </div>
+                <i class="fas fa-chevron-right link-arrow"></i>
+            </a>
+        </div>
+        
+        <div class="footer">
+            <p>© 2023 John Doe. All rights reserved.</p>
+        </div>
+    </div>
+
+    <!-- Modal for Website Preview -->
+    <div class="modal" id="previewModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title" id="modalTitle">Website Preview</div>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <iframe class="modal-iframe" id="modalIframe" src=""></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-theme');
+            
+            if (body.classList.contains('light-theme')) {
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+        });
+        
+        // Add animation to link items
+        document.querySelectorAll('.link-item').forEach((item, index) => {
+            item.style.animation = `fadeIn 0.5s ease ${index * 0.1 + 0.5}s both`;
+        });
+        
+        // Add hover effect to profile image
+        const profileImg = document.querySelector('.profile-img');
+        profileImg.addEventListener('mouseenter', () => {
+            profileImg.style.transform = 'scale(1.05)';
+        });
+        
+        profileImg.addEventListener('mouseleave', () => {
+            profileImg.style.transform = 'scale(1)';
+        });
+        
+        // Modal functionality for website preview
+        const modal = document.getElementById('previewModal');
+        const modalIframe = document.getElementById('modalIframe');
+        const modalTitle = document.getElementById('modalTitle');
+        const closeModal = document.getElementById('closeModal');
+        
+        // Function to open modal with website preview
+        function openPreview(url, title) {
+            modalIframe.src = url;
+            modalTitle.textContent = title;
+            modal.style.display = 'flex';
+        }
+        
+        // Close modal when clicking X or outside the modal
+        closeModal.addEventListener('click', () => {
+            modal.style.display = 'none';
+            modalIframe.src = '';
+        });
+        
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+                modalIframe.src = '';
+            }
+        });
+        
+        // Add click event to each link for preview (optional)
+        // Uncomment below if you want to enable preview on click instead of direct navigation
+        /*
+        document.querySelectorAll('.link-item').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const url = link.getAttribute('href');
+                const title = link.querySelector('.link-text').textContent;
+                openPreview(url, title);
+            });
+        });
+        */
+    </script>
+</body>
+</html>
